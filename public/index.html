@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Test — Pure Path Labs (NABL Accredited)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Crimson+Pro:wght@600&display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0F2D52;
+    --blue: #1A5FA8;
+    --blue-light: #EAF2FD;
+    --blue-mid: #3D85D0;
+    --teal: #0E9A7A;
+    --teal-light: #E6F5F1;
+    --gold: #C8952A;
+    --gold-light: #FDF6E8;
+    --red: #C0392B;
+    --red-light: #FDECEA;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-400: #94A3B8;
+    --gray-600: #475569;
+    --gray-800: #1E293B;
+    --white: #FFFFFF;
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+    --shadow: 0 4px 16px rgba(0,0,0,.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.10);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--navy);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,.12);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark svg { width: 22px; height: 22px; fill: #fff; }
+  .lab-title { color: #fff; font-size: 17px; font-weight: 600; letter-spacing: -0.2px; }
+  .nabl-pill {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.6px;
+    background: var(--teal); color: #fff;
+    padding: 3px 9px; border-radius: 20px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .nabl-pill::before { content: '✓'; }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .conn-badge {
+    font-size: 12px; padding: 4px 10px; border-radius: 20px;
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 500; border: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.8);
+  }
+  .conn-badge .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gray-400); flex-shrink: 0;
+  }
+  .conn-badge.ok .dot { background: #4ADE80; }
+  .conn-badge.err .dot { background: #F87171; }
+
+  /* ── Main layout ── */
+  .container { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* ── Steps ── */
+  .steps {
+    display: flex; align-items: center;
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    padding: 14px 20px; margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .step { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+    border: 2px solid var(--gray-200); color: var(--gray-400);
+    background: var(--white); transition: all .2s;
+  }
+  .step.active .step-num { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .step.done .step-num   { border-color: var(--teal); background: var(--teal); color: #fff; }
+  .step-info { display: flex; flex-direction: column; }
+  .step-label { font-size: 11px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; }
+  .step-name  { font-size: 14px; font-weight: 500; color: var(--gray-600); }
+  .step.active .step-name { color: var(--gray-800); font-weight: 600; }
+  .step.done .step-name   { color: var(--teal); }
+  .step-line { height: 2px; flex: 1; background: var(--gray-200); margin: 0 12px; border-radius: 2px; }
+  .step-line.done { background: var(--teal); }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200); padding: 24px;
+    margin-bottom: 16px; box-shadow: var(--shadow-sm);
+  }
+  .card-title {
+    font-size: 15px; font-weight: 600; color: var(--gray-800);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .card-title .icon {
+    width: 34px; height: 34px; border-radius: var(--radius-sm);
+    background: var(--blue-light); display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .card-title .icon svg { width: 18px; height: 18px; stroke: var(--blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Form grid ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width:560px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { font-size: 13px; font-weight: 500; color: var(--gray-600); }
+  .field label .req { color: var(--red); margin-left: 2px; }
+
+  input[type="text"], input[type="tel"], input[type="email"],
+  input[type="number"], input[type="date"], input[type="time"],
+  select, textarea {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-size: 14px; font-family: inherit; color: var(--gray-800);
+    background: var(--white); transition: border-color .15s, box-shadow .15s;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--blue-mid);
+    box-shadow: 0 0 0 3px rgba(29,99,168,.10);
+  }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+  input.err, select.err { border-color: var(--red); }
+
+  /* ── Radio buttons ── */
+  .radio-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .radio-opt {
+    padding: 8px 16px; border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200); font-size: 13px; font-weight: 500;
+    cursor: pointer; color: var(--gray-600); background: var(--white);
+    transition: all .15s; user-select: none;
+  }
+  .radio-opt:hover { border-color: var(--blue-mid); color: var(--blue); }
+  .radio-opt.sel { background: var(--blue-light); border-color: var(--blue-mid); color: var(--blue); font-weight: 600; }
+
+  /* ── Test card ── */
+  .test-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; border-radius: var(--radius);
+    border: 1.5px solid var(--blue-mid); background: var(--blue-light);
+  }
+  .test-icon {
+    width: 42px; height: 42px; border-radius: var(--radius-sm);
+    background: var(--blue); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .test-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .test-name { font-size: 15px; font-weight: 600; color: var(--gray-800); }
+  .test-code { font-size: 11px; color: var(--gray-400); font-family: monospace; margin-top: 2px; }
+  .test-cost { margin-left: auto; font-size: 20px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+  .test-loading { color: var(--gray-400); font-size: 14px; display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+
+  /* ── Alerts ── */
+  .alert { border-radius: var(--radius); padding: 12px 16px; font-size: 13px; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
+  .alert.error   { background: var(--red-light); border: 1px solid #F5C2BE; color: var(--red); }
+  .alert.info    { background: var(--blue-light); border: 1px solid #B3D3F5; color: var(--blue); }
+  .alert.success { background: var(--teal-light); border: 1px solid #A0D9CB; color: var(--teal); }
+  .alert svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Buttons ── */
+  .btn-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+  button {
+    padding: 10px 22px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all .15s;
+    border: 1px solid var(--gray-200); background: var(--white); color: var(--gray-600);
+  }
+  button:hover { background: var(--gray-100); }
+  button.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  button.primary:hover { background: var(--navy); border-color: var(--navy); }
+  button.primary:disabled { background: var(--gray-200); border-color: var(--gray-200); color: var(--gray-400); cursor: not-allowed; }
+  .btn-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; margin-right: 6px; vertical-align: -2px; }
+
+  /* ── Review rows ── */
+  .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .review-row { padding: 10px 0; border-bottom: 1px solid var(--gray-100); }
+  .review-row:last-child { border-bottom: none; }
+  .review-label { font-size: 12px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px; }
+  .review-val { font-size: 14px; font-weight: 500; color: var(--gray-800); }
+
+  /* ── Total bar ── */
+  .total-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px; background: var(--navy); border-radius: var(--radius);
+    margin-top: 16px;
+  }
+  .total-label { font-size: 14px; color: rgba(255,255,255,.7); }
+  .total-val { font-size: 26px; font-weight: 700; color: #fff; }
+
+  /* ── Success ── */
+  .success-wrap { text-align: center; padding: 40px 20px; }
+  .success-ring {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--teal-light); display: flex;
+    align-items: center; justify-content: center; margin: 0 auto 20px;
+  }
+  .success-ring svg { width: 44px; height: 44px; stroke: var(--teal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .success-heading { font-size: 24px; font-weight: 700; color: var(--gray-800); margin-bottom: 8px; }
+  .success-sub { color: var(--gray-400); font-size: 14px; margin-bottom: 24px; }
+  .booking-id-box {
+    display: inline-block; background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm); padding: 10px 20px; font-family: monospace;
+    font-size: 15px; color: var(--blue); font-weight: 600; margin-bottom: 24px;
+    word-break: break-all; cursor: pointer;
+  }
+  .booking-id-box:hover { background: var(--blue-light); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-light); color: var(--blue); border-radius: 20px;
+    padding: 5px 12px; font-size: 13px; font-weight: 500;
+  }
+  .chip svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Spinner ── */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner { width: 16px; height: 16px; border: 2px solid var(--gray-200); border-top-color: var(--blue-mid); border-radius: 50%; animation: spin .8s linear infinite; flex-shrink: 0; }
+
+  /* ── Test catalog (search + list + pagination) ── */
+  .ts-search { position: relative; margin-bottom: 14px; }
+  .ts-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--gray-400); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .ts-search input { padding-left: 38px; }
+  .ts-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gray-400); margin-bottom: 10px; }
+  .ts-meta b { color: var(--blue); font-weight: 700; }
+  .ts-list { display: flex; flex-direction: column; gap: 8px; min-height: 72px; }
+  .ts-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); cursor: pointer; transition: all .15s; background: var(--white); }
+  .ts-row:hover { border-color: var(--blue-mid); background: var(--gray-50); }
+  .ts-row.sel { border-color: var(--blue-mid); background: var(--blue-light); }
+  .ts-check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--gray-200); flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--white); transition: all .15s; }
+  .ts-row.sel .ts-check { background: var(--blue); border-color: var(--blue); }
+  .ts-check svg { width: 13px; height: 13px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .ts-row.sel .ts-check svg { opacity: 1; }
+  .ts-row-main { flex: 1; min-width: 0; }
+  .ts-row-name { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+  .ts-row-code { font-size: 11px; color: var(--gray-400); font-family: monospace; margin-top: 2px; }
+  .ts-row-cost { font-size: 16px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+  .ts-empty { text-align: center; color: var(--gray-400); font-size: 14px; padding: 24px 0; }
+  .ts-pagination { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+  .ts-pagination button { padding: 7px 14px; font-size: 13px; }
+  .ts-page-info { font-size: 13px; color: var(--gray-600); font-weight: 500; min-width: 110px; text-align: center; }
+  .ts-selected-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding: 14px 16px; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); font-size: 13px; color: var(--gray-600); flex-wrap: wrap; }
+  .ts-selected-bar.has { background: var(--blue-light); border-color: var(--blue-mid); color: var(--blue); }
+  .ts-selected-bar b { font-weight: 700; }
+  .ts-sel-total { font-size: 15px; font-weight: 600; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo-mark">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2M9 3a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 3a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9h6m-6 4h4m-4-8h6"/>
+    </svg>
+  </div>
+  <div>
+    <div class="lab-title">Pure Path Labs</div>
+  </div>
+  <span class="nabl-pill">NABL Accredited</span>
+  <div class="header-right">
+    <div class="conn-badge" id="connBadge">
+      <div class="dot"></div>
+      <span id="connText">Connecting…</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Steps bar -->
+  <div class="steps" id="stepsBar">
+    <div class="step active" id="stepEl1">
+      <div class="step-num">1</div>
+      <div class="step-info">
+        <span class="step-label">Step 1</span>
+        <span class="step-name">Patient info</span>
+      </div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step active" id="stepEl2" style="opacity:.45">
+      <div class="step-num">2</div>
+      <div class="step-info">
+        <span class="step-label">Step 2</span>
+        <span class="step-name">Booking details</span>
+      </div>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step" id="stepEl3" style="opacity:.45">
+      <div class="step-num">3</div>
+      <div class="step-info">
+        <span class="step-label">Step 3</span>
+        <span class="step-name">Review & confirm</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="globalError" class="alert error hidden">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span id="globalErrorText"></span>
+  </div>
+
+  <!-- ── STEP 1 ── -->
+  <div id="page1">
+    <div class="card">
+      <div class="card-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        Patient details
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>First name <span class="req">*</span></label>
+          <input type="text" id="fname" placeholder="Rahul" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label>Last name</label>
+          <input type="text" id="lname" placeholder="Sharma" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Mobile number <span class="req">*</span></label>
+          <input type="tel" id="contact" placeholder="9876543210" maxlength="10" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label>Email address</label>
+          <input type="email" id="email" placeholder="rahul@example.com" autocomplete="email">
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="field">
+          <label>Age <span class="req">*</span></label>
+          <input type="number" id="age" placeholder="32" min="0" max="150">
+        </div>
+        <div class="field">
+          <label>Age unit</label>
+          <select id="ageType">
+            <option value="year">Years</option>
+            <option value="month">Months</option>
+            <option value="day">Days</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Address</label>
+          <input type="text" id="address" placeholder="42 Park Street" autocomplete="address-line1">
+        </div>
+        <div class="field">
+          <label>Pincode</label>
+          <input type="text" id="pincode" placeholder="110001" maxlength="6" autocomplete="postal-code">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/></svg>
+        </div>
+        Test selected
+      </div>
+      <div id="testArea">
+        <div class="test-loading"><div class="spinner"></div> Loading test details…</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="primary" id="btn1Next" onclick="goPage2()" disabled>
+        Continue to booking details →
+      </button>
+    </div>
+  </div>
+
+  <!-- ── STEP 2 ── -->
+  <div id="page2" class="hidden">
+    <div class="card">
+      <div class="card-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        Booking details
+      </div>
+
+      <div class="field">
+        <label>Collection type <span class="req">*</span></label>
+        <div class="radio-group">
+          <div class="radio-opt sel" id="rtHome" onclick="selBookingType(this,'Home Collection')">🏠 Home collection</div>
+          <div class="radio-opt" id="rtLab"  onclick="selBookingType(this,'Lab Visit')">🏥 Lab visit</div>
+        </div>
+        <input type="hidden" id="bookingType" value="Home Collection">
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Preferred date <span class="req">*</span></label>
+          <input type="date" id="schedDate">
+        </div>
+        <div class="field">
+          <label>Preferred time <span class="req">*</span></label>
+          <input type="time" id="schedTime" value="08:00">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Payment mode</label>
+        <div class="radio-group">
+          <div class="radio-opt sel" id="pm0" onclick="selPay(this,'Cash')">💵 Cash</div>
+          <div class="radio-opt" id="pm1" onclick="selPay(this,'Card')">💳 Card</div>
+          <div class="radio-opt" id="pm2" onclick="selPay(this,'Razorpay UPI')">📲 UPI</div>
+        </div>
+        <input type="hidden" id="payMode" value="Cash">
+      </div>
+
+      <div class="field">
+        <label>Special instructions</label>
+        <textarea id="specialInstr" placeholder="E.g. Patient is diabetic. Please call 10 mins before arrival."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button onclick="goPage1()">← Back</button>
+      <button class="primary" onclick="goPage3()">Review booking →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 3 ── -->
+  <div id="page3" class="hidden">
+    <div class="card">
+      <div class="card-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        Patient information
+      </div>
+      <div class="review-grid" id="reviewPatient"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        Booking details
+      </div>
+      <div class="review-grid" id="reviewBooking"></div>
+      <div class="total-bar">
+        <span class="total-label">Total payable</span>
+        <span class="total-val" id="reviewTotal">₹0</span>
+      </div>
+    </div>
+
+    <div class="alert info">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>By confirming, a booking will be created in your Flabs dashboard and the lab team will be notified.</span>
+    </div>
+
+    <div class="btn-row">
+      <button onclick="goPage2()">← Back</button>
+      <button class="primary" id="confirmBtn" onclick="submitBooking()">Confirm booking</button>
+    </div>
+  </div>
+
+  <!-- ── SUCCESS ── -->
+  <div id="pageSuccess" class="hidden">
+    <div class="card success-wrap">
+      <div class="success-ring">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="success-heading">Booking confirmed!</div>
+      <div class="success-sub">Your booking is live in Flabs. The lab team will contact you shortly to confirm details.</div>
+      <div style="font-size:12px;color:#94A3B8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Booking ID</div>
+      <div class="booking-id-box" id="bookingIdDisplay" title="Click to copy" onclick="copyId()">—</div>
+      <div class="chips" id="successChips"></div>
+      <div class="alert info" style="text-align:left;margin-bottom:24px">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>You'll receive a confirmation SMS on your registered mobile number. Keep your Booking ID handy for follow-ups.</span>
+      </div>
+      <button class="primary" style="width:100%" onclick="resetAll()">Book another test</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────────
+let branchID = null;
+let testData = null;
+let allTests = [];                 // full Pure Path Labs catalog (filtered to valid IDs)
+let selectedTests = new Map();     // _id -> test object (multi-select)
+let tsFiltered = [];               // current search-filtered list
+let tsPage = 1;                    // current page (1-based)
+const TS_PAGE_SIZE = 10;           // tests per page
+let bookingType = 'Home Collection';
+let payMode = 'Cash';
+let lastBookingId = '';
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function q(id)  { return document.getElementById(id); }
+function val(id){ return q(id).value.trim(); }
+
+function showPage(n) {
+  ['page1','page2','page3','pageSuccess'].forEach((p,i) => {
+    q(p).classList.toggle('hidden', p !== 'page' + n && !(n === 'success' && p === 'pageSuccess'));
+  });
+  if (n === 'success') {
+    q('pageSuccess').classList.remove('hidden');
+    ['page1','page2','page3'].forEach(p => q(p).classList.add('hidden'));
+  }
+}
+
+function updateSteps(active) {
+  [1,2,3].forEach(i => {
+    const el = q('stepEl' + i);
+    const ln = q('line' + i);
+    el.className = 'step' + (i === active ? ' active' : i < active ? ' done' : '');
+    el.style.opacity = i > active ? '.45' : '1';
+    if (ln) ln.className = 'step-line' + (i < active ? ' done' : '');
+    const num = el.querySelector('.step-num');
+    num.textContent = i < active ? '✓' : i;
+  });
+}
+
+function setConn(state, txt) {
+  const b = q('connBadge');
+  b.className = 'conn-badge' + (state === 'ok' ? ' ok' : state === 'err' ? ' err' : '');
+  q('connText').textContent = txt;
+}
+
+function showGlobalError(msg) {
+  q('globalErrorText').textContent = msg;
+  q('globalError').classList.remove('hidden');
+  setTimeout(() => q('globalError').classList.add('hidden'), 8000);
+}
+
+// ── API calls to local proxy ──────────────────────────────────────────────────
+const API = '/api';
+
+async function apiFetch(path, opts = {}) {
+  const r = await fetch(API + path, {
+    headers: {'Content-Type':'application/json'},
+    ...opts,
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.message || 'Request failed (' + r.status + ')');
+  return data;
+}
+
+async function init() {
+  setConn('', 'Connecting…');
+  try {
+    // Check server health
+    const health = await apiFetch('/health');
+    if (!health.ok) throw new Error('Server unhealthy');
+    setConn('ok', 'Connected to Flabs');
+
+    // Get branches
+    const bData = await apiFetch('/branches');
+    const branches = bData.branches || [];
+    if (!branches.length) throw new Error('No branches found');
+    branchID = branches[0].branchID;
+
+    // Get config (default test id)
+    const cfg = await apiFetch('/config');
+
+    // Load tests, then keep only the Pure Path Labs catalog (preserving the given order)
+    const tData = await apiFetch('/tests?branchID=' + branchID);
+    const tests = tData.tests || [];
+    const byId = new Map(tests.map(t => [t._id, t]));
+    allTests = PPL_TEST_IDS.map(id => byId.get(id)).filter(Boolean);
+    // Fallback: if none of the provided IDs are returned by this branch, show what we got
+    if (!allTests.length) allTests = tests.slice();
+    buildCatalog();
+
+  } catch(err) {
+    setConn('err', 'Offline');
+    showTestError();
+    const devMode = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (!devMode) {
+      showGlobalError('Cannot reach the booking server. Please try again later.');
+    } else {
+      showGlobalError('Server not reachable. Make sure "node server.js" is running on port 3000.');
+    }
+  }
+}
+
+// ── Pure Path Labs test catalog ────────────────────────────────────────────────
+// All test IDs available at Pure Path Labs. Only tests whose _id appears here are shown.
+const PPL_TEST_IDS = [
+  "67bdfa5c1c47abdf1337b2f8", "6941008c2abded9a09cff792", "68c271d34d7033da4a1bd2ee", "68c271d34d7033da4a1bd381", "680b1d82f611c73c970b54fb", "68c271d37ce0b5c5c327f77a",
+  "696f2e548b430f460bb79965", "68c271d34d7033da4a1bd3f6", "67ac83af4531b16d04240ae6", "67de5437f33d9a7e26d57b36", "68b6b60e4b00bbe2328e94c5", "6972158ff287e5d56b701311",
+  "67c14f4cecc9bbd30f457cd3", "67c59f3027327ab5e0fadc23", "68b6dc7d4b00bbe2328e9b1a", "67c1551aecc9bbd30f4ebf5e", "68c271d37ce0b5c5c327f6da", "67de5471f33d9a7e26d5aacb",
+  "68c271d37ce0b5c5c327f6fc", "68c271d37ce0b5c5c327f73b", "68c271d37ce0b5c5c327f75e", "68c271d37ce0b5c5c327f74c", "68c271d37ce0b5c5c327f755", "68c271d37ce0b5c5c327f767",
+  "68c271d37ce0b5c5c327f76b", "6941008c2abded9a09cff7c6", "68c271d37ce0b5c5c327f7c5", "68c271d4eef291c81f425830", "68c271d4eef291c81f42583a", "68c271d4eef291c81f425836",
+  "68c271d4eef291c81f42584f", "68c271d34d7033da4a1bd2e0", "68c271d34d7033da4a1bd2e4", "68c271d34d7033da4a1bd2ea", "68c271d34d7033da4a1bd2f2", "68c271d34d7033da4a1bd2f6",
+  "68c271d34d7033da4a1bd351", "68c271d34d7033da4a1bd3eb", "68c271d34d7033da4a1bd2fa", "68c271d34d7033da4a1bd2fe", "68c271d34d7033da4a1bd302", "68c271d34d7033da4a1bd306",
+  "68c271d34d7033da4a1bd31a", "68c271d34d7033da4a1bd325", "68c271d34d7033da4a1bd330", "68c271d34d7033da4a1bd33b", "68c271d34d7033da4a1bd346", "68c271d34d7033da4a1bd35c",
+  "68c271d34d7033da4a1bd367", "68c271d34d7033da4a1bd372", "68c271d34d7033da4a1bd30e", "68c271d34d7033da4a1bd312", "68c271d34d7033da4a1bd30a", "68c271d34d7033da4a1bd316",
+  "68c271d34d7033da4a1bd37d", "68c271d34d7033da4a1bd385", "68c271d34d7033da4a1bd389", "68c271d34d7033da4a1bd38e", "68c271d34d7033da4a1bd392", "68c271d34d7033da4a1bd3a3",
+  "68c271d34d7033da4a1bd396", "68c271d34d7033da4a1bd39a", "68c271d34d7033da4a1bd39f", "68c271d34d7033da4a1bd3a7", "68c271d34d7033da4a1bd3ab", "68c271d34d7033da4a1bd3af",
+  "68c271d34d7033da4a1bd3b3", "68c271d34d7033da4a1bd3e2", "68c271d37ce0b5c5c327f6a0", "68c271d37ce0b5c5c327f6a4", "68c271d34d7033da4a1bd3da", "68c271d37ce0b5c5c327f6a8",
+  "68c271d37ce0b5c5c327f6ac", "68c271d37ce0b5c5c327f6b0", "68c271d37ce0b5c5c327f6b4", "68c271d37ce0b5c5c327f6ba", "68c271d37ce0b5c5c327f6be", "68c271d37ce0b5c5c327f6d6",
+  "693a96c90933f0d41dde1a35", "68c271d37ce0b5c5c327f6de", "68c271d34d7033da4a1bd3e7", "68c271d37ce0b5c5c327f6c2", "68c271d37ce0b5c5c327f6c6", "68c271d37ce0b5c5c327f6ca",
+  "68c271d37ce0b5c5c327f6ce", "68c271d37ce0b5c5c327f6d2", "68c271d37ce0b5c5c327f6e2", "68c271d37ce0b5c5c327f6e9", "68c271d37ce0b5c5c327f6ed", "68c271d37ce0b5c5c327f71a",
+  "68c271d37ce0b5c5c327f732", "68c271d37ce0b5c5c327f737", "68c271d37ce0b5c5c327f748", "68c271d37ce0b5c5c327f744", "68c271d37ce0b5c5c327f740", "68c271d37ce0b5c5c327f776",
+  "68c271d37ce0b5c5c327f77e", "68c271d37ce0b5c5c327f783", "68c271d37ce0b5c5c327f788", "68c271d37ce0b5c5c327f78d", "68c271d37ce0b5c5c327f791", "68c271d37ce0b5c5c327f772",
+  "68c271d37ce0b5c5c327f796", "68c271d37ce0b5c5c327f79c", "68c271d37ce0b5c5c327f7a0", "68c271d37ce0b5c5c327f7a5", "68c271d37ce0b5c5c327f7a9", "68c271d37ce0b5c5c327f7ad",
+  "68c271d37ce0b5c5c327f7bd", "68c271d37ce0b5c5c327f7c1", "68c271d37ce0b5c5c327f7c9", "68c271d3eef291c81f425828", "68c271d3eef291c81f42582c", "68c271d4eef291c81f42583e",
+  "68c271d4eef291c81f425842", "68c271d4eef291c81f425846", "68c271d4eef291c81f42584b", "68c271d4eef291c81f425853", "68c271d4eef291c81f42585b", "68c271d4eef291c81f42585f",
+  "68c271d4eef291c81f425863", "68b2a5d1bb8d3d1c8eb01f01", "68b2a5ec0c182ff683465cee", "68c271d4eef291c81f42595f", "68c271d4eef291c81f425963", "68c271d4eef291c81f425968",
+  "68c271d4eef291c81f425974", "68c271d4a7c46fca46c2a15f", "68c271d4a7c46fca46c2a164", "68c271d4eef291c81f425857", "68c271d4eef291c81f425867", "68c271d4eef291c81f42586b",
+  "68c271d4eef291c81f42586f", "68c271d4eef291c81f425873", "68c271d4eef291c81f425877", "68c271d4eef291c81f425898", "68c271d4eef291c81f4258bb", "68c271d4eef291c81f4258c2",
+  "68c271d4eef291c81f4258c6", "68c271d4eef291c81f4258ca", "68c271d4eef291c81f4258ce", "68c271d4eef291c81f4258dc", "68c271d4eef291c81f4258e2", "68c271d4eef291c81f4258d2",
+  "68c271d4eef291c81f4258d6", "68c271d4eef291c81f4258e6", "68c271d4eef291c81f4258ee", "68c271d4eef291c81f4258f3", "68c271d4eef291c81f4258f8", "68c271d4eef291c81f425906",
+  "68c271d4eef291c81f42591b", "68c271d4eef291c81f425944", "68c271d4eef291c81f42594b", "68c271d4eef291c81f42594f", "68c271d4eef291c81f425901", "68c271d4eef291c81f425953",
+  "68c271d4eef291c81f425957", "68380ac120d19fe7d487a4b4", "68da2b62a790e1b0a8e9fd89", "68c271d4eef291c81f42596c", "68c271d4eef291c81f425970", "68c271d4eef291c81f425979",
+  "68c271d4a7c46fca46c2a156", "68c271d4a7c46fca46c2a15b", "68c271d4a7c46fca46c2a168", "68c271d4a7c46fca46c2a16c", "68c271d4a7c46fca46c2a170", "68c271d4a7c46fca46c2a1e2",
+  "68c271d5eef291c81f4259f8", "68c271d5eef291c81f4259fd", "68c271d4a7c46fca46c2a174", "68c271d4a7c46fca46c2a178", "68c271d4a7c46fca46c2a185", "68c271d4a7c46fca46c2a19a",
+  "68c271d4a7c46fca46c2a196", "68c271d4a7c46fca46c2a1b6", "68c271d4a7c46fca46c2a1be", "68c271d4a7c46fca46c2a1c2", "68c271d5eef291c81f425ab5", "6941008c2abded9a09cff7bd",
+  "68e78b3e40a333d3c5528d9d", "6a211a6a2b55ff6915a9ed93", "68c271d4a7c46fca46c2a228", "68c271d4a7c46fca46c2a22c", "68c271d4a7c46fca46c2a230", "68c271d4a7c46fca46c2a234",
+  "68c271d4a7c46fca46c2a238", "68c271d4a7c46fca46c2a23c", "68c271d4a7c46fca46c2a241", "68c271d4a7c46fca46c2a245", "68c271d4a7c46fca46c2a249", "68c271d4a7c46fca46c2a24d",
+  "68c271d4a7c46fca46c2a252", "68c271d4a7c46fca46c2a257", "68c271d4a7c46fca46c2a25f", "68c271d4a7c46fca46c2a264", "68c271d4a7c46fca46c2a268", "68c271d4a7c46fca46c2a26c",
+  "68c271d4a7c46fca46c2a277", "68c271d4a7c46fca46c2a273", "68c271d4a7c46fca46c2a27b", "68c271d4a7c46fca46c2a280", "6941008c2abded9a09cff7cc", "6941008c2abded9a09cff797",
+  "6941008c2abded9a09cff7c8", "6941008c2abded9a09cff7c9", "6941008c2abded9a09cff7cd", "6941008c2abded9a09cff796", "6941008c2abded9a09cff7b3", "6941008c2abded9a09cff793",
+  "6941008c2abded9a09cff795", "68c271d5914504b950a71062", "67e7bf0df61c520475a35c0b", "68c271d5eef291c81f425a01", "68c271d5eef291c81f425a05", "68c271d5eef291c81f425aad",
+  "68c271d5eef291c81f425a29", "6941008c2abded9a09cff786", "6941008c2abded9a09cff787", "6941008c2abded9a09cff7b2", "6941008c2abded9a09cff788", "6941008c2abded9a09cff789",
+  "6941008c2abded9a09cff78a", "6941008c2abded9a09cff78b", "6941008c2abded9a09cff78c", "6941008c2abded9a09cff78d", "6941008c2abded9a09cff78e", "6941008c2abded9a09cff78f",
+  "6941008c2abded9a09cff785", "68c271d4a7c46fca46c2a1c6", "68c271d4a7c46fca46c2a1ca", "68c271d4a7c46fca46c2a1dc", "68c271d4a7c46fca46c2a1d6", "68c271d4a7c46fca46c2a1d2",
+  "68c271d4a7c46fca46c2a1e6", "68c271d4a7c46fca46c2a1ef", "68c271d5eef291c81f425ab1", "68c271d4a7c46fca46c2a200", "68c271d4a7c46fca46c2a212", "68c271d4a7c46fca46c2a216",
+  "68c271d4a7c46fca46c2a21b", "68c271d4a7c46fca46c2a21f", "68c271d4a7c46fca46c2a223", "68c271d4a7c46fca46c2a284", "68c271d5914504b950a70f5a", "68c271d5914504b950a70f5e",
+  "68c271d5914504b950a70f62", "68c271d5914504b950a70f6e", "68c271d5914504b950a70f72", "68c271d5914504b950a70f6a", "68c271d5914504b950a70f66", "68c271d5914504b950a70f7f",
+  "68c271d5914504b950a70f83", "68c271d5914504b950a70f7b", "68c271d5914504b950a70f77", "68c271d5914504b950a70f87", "68c271d5914504b950a70f8b", "68c271d5914504b950a70f8f",
+  "68c271d5914504b950a70f93", "68c271d5914504b950a70f98", "68c271d5914504b950a70f9c", "68c271d5914504b950a70fa0", "68c271d5914504b950a70fa4", "68c271d5914504b950a70fa8",
+  "68c271d5914504b950a70ff3", "68c271d5914504b950a70fef", "68c271d5914504b950a70fac", "68c271d5914504b950a70fb4", "68c271d5914504b950a70fbc", "68c271d5914504b950a70fc4",
+  "68c271d5914504b950a70fcc", "68c271d5914504b950a70fdb", "68c271d5914504b950a70fe7", "68c271d5914504b950a70ff7", "68c271d5914504b950a70ffc", "68c271d5914504b950a71002",
+  "68c271d5914504b950a71006", "68c271d5914504b950a7100c", "68c271d5914504b950a71012", "68c271d5914504b950a71016", "68c271d5914504b950a7101a", "694a445d633a3377c3c82aeb",
+  "69f48b733f01b73a214d491a", "6707c40e26aab9395217c131", "68c271d5914504b950a71023", "6a1939e5f15c017e47f2eaf8", "68c271d5914504b950a7103e", "68c271d5914504b950a71042",
+  "68c271d5914504b950a71046", "68c271d5914504b950a7104a", "68c271d5914504b950a71050", "68c271d5914504b950a71056", "68c271d5914504b950a7105a", "68c271d5914504b950a7105e",
+  "68c271d5914504b950a71066", "682c4c27bb0426a81708bece", "68c271d5eef291c81f425a0d", "68c271d5eef291c81f425a11", "68c271d5eef291c81f425a19", "68c271d5eef291c81f425a15",
+  "68c271d5eef291c81f425a09", "68c271d5eef291c81f425a1d", "68c271d5eef291c81f425a21", "68c271d5eef291c81f425a25", "68c271d5eef291c81f425a95", "68c271d5eef291c81f425aa8",
+  "68c271d5eef291c81f425a46", "68c271d5eef291c81f425a88", "68c271d5eef291c81f425a4b", "68c271d5eef291c81f425a53", "68c271d5eef291c81f425a6b", "68c271d5eef291c81f425a79",
+  "68c271d5eef291c81f425a8e", "68c271d5eef291c81f425aa0", "68c271d5eef291c81f425a7f", "68c271d5eef291c81f425a3e", "68c271d5eef291c81f425a9a", "68c271d5eef291c81f425a32",
+  "68c271d5eef291c81f425a39", "68c271d5eef291c81f425ab9", "68c271d5eef291c81f425abd", "68c271d5eef291c81f425ac2", "68c271d5eef291c81f425ac6", "68c271d5eef291c81f425aeb",
+  "68c271d5eef291c81f425af0", "68c271d5eef291c81f425af5", "68c271d5eef291c81f425afa", "68c271d5eef291c81f425aca", "68c271d5eef291c81f425ae0", "68c271d5eef291c81f425ae7",
+  "68c271d5eef291c81f425afd", "6790c5602e6209b7cbfaac1f", "699ecd51db830830b87895e1", "699ecd51db830830b87895de", "699ecd51db830830b87895df", "699ecd51db830830b87895dd",
+  "699ecd51db830830b87895e0", "699ecd51db830830b87895e2", "68c271d5eef291c81f425b14", "68c271d5eef291c81f425b44", "68c271d6a7c46fca46c2a2e1", "68c271d6a7c46fca46c2a2f1",
+  "6941008c2abded9a09cff7b9", "6941008c2abded9a09cff7bc", "6941008c2abded9a09cff7b8", "6941008c2abded9a09cff7bb", "6941008c2abded9a09cff7ca", "6941008c2abded9a09cff7c1",
+  "6941008c2abded9a09cff7b5", "6941008c2abded9a09cff7bf", "6941008c2abded9a09cff7be", "6941008c2abded9a09cff7c2", "68c271d5eef291c81f425b0b", "68c271d5eef291c81f425b0f",
+  "68c271d5eef291c81f425b01", "68c271d5eef291c81f425b06", "68c271d5eef291c81f425b50", "68c271d6a7c46fca46c2a2d7", "69575ab0abf0ea464c3d8f87", "68c271d6a7c46fca46c2a2fd",
+  "694534fcffc94e1b06219c29", "6a216df23f20f18c4b78c667", "68c271d6a7c46fca46c2a310", "68c271d6a7c46fca46c2a318", "6a1eb6566b66453254268dee", "68c271d6a7c46fca46c2a301",
+  "68c271d6a7c46fca46c2a305", "68c271d6a7c46fca46c2a31c", "68c271d6a7c46fca46c2a330", "68c271d6a7c46fca46c2a32c", "68c271d6a7c46fca46c2a320", "68c271d6a7c46fca46c2a324",
+  "68c271d6a7c46fca46c2a328", "68c271d6a7c46fca46c2a334", "696b47b6594dfe56f1b29f1d", "68c271d6a7c46fca46c2a338", "68c271d6a7c46fca46c2a33c", "68c271d6a7c46fca46c2a340",
+  "68c271d6a7c46fca46c2a36e", "68c271d6a7c46fca46c2a372", "68c271d6a7c46fca46c2a39a", "68c271d6a7c46fca46c2a396", "68c271d6a7c46fca46c2a3c6", "68c271d6a7c46fca46c2a3ca",
+  "6788e4782fba9b93a515338e", "6941008c2abded9a09cff7a7", "6941008c2abded9a09cff7a8", "6941008c2abded9a09cff7ac", "68c271d64d7033da4a1bd54d", "68c271d64d7033da4a1bd551",
+  "68c271d64d7033da4a1bd555", "68c271d6a7c46fca46c2a344", "68c271d6a7c46fca46c2a34a", "68c271d6a7c46fca46c2a36a", "68c271d6a7c46fca46c2a358", "68c271d6a7c46fca46c2a366",
+  "68c271d6a7c46fca46c2a376", "68c271d6a7c46fca46c2a392", "68c271d6a7c46fca46c2a386", "68c271d6a7c46fca46c2a38a", "68c271d6a7c46fca46c2a38e", "68c271d6a7c46fca46c2a3be",
+  "68c271d6a7c46fca46c2a3ae", "68c271d6a7c46fca46c2a3b5", "68c271d6a7c46fca46c2a3a2", "68c271d6a7c46fca46c2a3a8", "68c271d6a7c46fca46c2a3c2", "68c271d6a7c46fca46c2a3ce",
+  "68c271d6a7c46fca46c2a37e", "68c271d6a7c46fca46c2a3d2", "68c271d6a7c46fca46c2a3d6", "68c271d6a7c46fca46c2a3da", "68c271d6a7c46fca46c2a3e0", "68c271d6a7c46fca46c2a3e6",
+  "68c271d64d7033da4a1bd549", "68c271d64d7033da4a1bd55a", "68c271d64d7033da4a1bd55e", "68c271d64d7033da4a1bd562", "68c271d64d7033da4a1bd566", "695e4c4e2e9e5b7b817d6d09",
+  "68c271d64d7033da4a1bd572", "688878cc68f4c87a2f252632", "68c271d64d7033da4a1bd56a", "68c271d64d7033da4a1bd56e", "68c271d64d7033da4a1bd576", "68c271d64d7033da4a1bd57a",
+  "68c271d64d7033da4a1bd584", "68c271d64d7033da4a1bd58e", "68c271d64d7033da4a1bd59c", "68c271d64d7033da4a1bd5ab", "68c271d64d7033da4a1bd5bc", "68c271d64d7033da4a1bd5c4",
+  "68c271d64d7033da4a1bd5cd", "68c271d64d7033da4a1bd57f", "68c271d64d7033da4a1bd5d6", "68c271d64d7033da4a1bd5da", "68c271d64d7033da4a1bd5de", "68c271d64d7033da4a1bd5e2",
+  "68c271d64d7033da4a1bd5f0", "68c271d64d7033da4a1bd5f6", "67ad9b7581a3b69f29b96c32", "6738707ec87b765f761a0ee9", "68c271d7a7c46fca46c2a458", "675040b37d9c52ecdf75c304",
+  "68c271d7a7c46fca46c2a40d", "68c271d7a7c46fca46c2a422", "68c271d7a7c46fca46c2a411", "68c271d7a7c46fca46c2a417", "68c271d7a7c46fca46c2a42e", "68c271d7a7c46fca46c2a426",
+  "68c271d7a7c46fca46c2a436", "68c271d7a7c46fca46c2a44c", "68c271d7a7c46fca46c2a43e", "68c271d7a7c46fca46c2a442", "68c271d7a7c46fca46c2a445", "68c271d7a7c46fca46c2a448",
+  "68c271d7a7c46fca46c2a460", "68c271d7a7c46fca46c2a464", "68c271d7a7c46fca46c2a468", "68c271d7a7c46fca46c2a46e", "68c271d7a7c46fca46c2a474", "68c271d7a7c46fca46c2a47a",
+  "68c271d7a7c46fca46c2a47f", "68c271d7a7c46fca46c2a485", "68c271d7a7c46fca46c2a488", "68c271d7a7c46fca46c2a48f", "68c271d7a7c46fca46c2a4a0", "68c271d7a7c46fca46c2a4b1",
+  "6746c5cf31d260f830cb6c85", "68c271d64d7033da4a1bd5e8", "68c271d64d7033da4a1bd5ec", "68c271d64d7033da4a1bd5fc", "67ad9b788b99a577f0acb28c", "68c271d64d7033da4a1bd601",
+  "68c271d64d7033da4a1bd605", "68c271d64d7033da4a1bd609", "68c271d64d7033da4a1bd60d", "68c271d64d7033da4a1bd611", "68c271d64d7033da4a1bd616", "68c271d64d7033da4a1bd624",
+  "68c271d64d7033da4a1bd628", "68c271d64d7033da4a1bd62d", "68c271d64d7033da4a1bd63d", "68c271d64d7033da4a1bd641", "68c271d64d7033da4a1bd645", "68c271d64d7033da4a1bd64d",
+  "68c271d64d7033da4a1bd651", "68c271d64d7033da4a1bd655", "68c271d64d7033da4a1bd631", "68c271d64d7033da4a1bd635", "68c271d64d7033da4a1bd639", "68c271d64d7033da4a1bd65f",
+  "68c271d7a7c46fca46c2a3ee", "68c271d64d7033da4a1bd65b", "68c271d7a7c46fca46c2a3f3", "68c271d7a7c46fca46c2a3f8", "68c271d7a7c46fca46c2a3fc", "68c271d7a7c46fca46c2a400",
+  "68c271d7a7c46fca46c2a404", "68c271d7a7c46fca46c2a408", "67c6e84a3db324cd9d178a07", "68c271d7a7c46fca46c2a450", "68c271d7a7c46fca46c2a45c", "68c271d7a7c46fca46c2a4c1",
+  "68c271d7a7c46fca46c2a4c6", "68c271d7a7c46fca46c2a4cb", "68c271d7a7c46fca46c2a4d8", "68c271d7a7c46fca46c2a4dc", "68c271d74d7033da4a1bd69b", "68c271d7a7c46fca46c2a4e0",
+  "68c271d7a7c46fca46c2a4e4", "68c271d7a7c46fca46c2a4e8", "68c271d7a7c46fca46c2a4ec", "68c271d7a7c46fca46c2a4f0", "68c271d7a7c46fca46c2a4f4", "68c271d74d7033da4a1bd69f",
+  "68c271d74d7033da4a1bd6dc", "68c271d74d7033da4a1bd6ea", "68c271d74d7033da4a1bd6e6", "68c271d74d7033da4a1bd6ee", "68c271d74d7033da4a1bd710", "68c271d74d7033da4a1bd731",
+  "68c271d74d7033da4a1bd73f", "68c271d74d7033da4a1bd743", "68c271d74d7033da4a1bd747", "68c271d74d7033da4a1bd6a3", "68c271d74d7033da4a1bd6b4", "68c271d74d7033da4a1bd6d0",
+  "68c271d74d7033da4a1bd6f3", "68c271d74d7033da4a1bd74b", "68c271d74d7033da4a1bd74f", "68c271d74d7033da4a1bd756", "68c271d74d7033da4a1bd75a", "68c271d74d7033da4a1bd75e",
+  "68c271d74d7033da4a1bd762", "68c271d74d7033da4a1bd766", "68c271d74d7033da4a1bd7b9", "68c271d7a7c46fca46c2a4b9", "68c271d7a7c46fca46c2a4bd", "68c271d7a7c46fca46c2a4d3",
+  "68c271d7a7c46fca46c2a4cf", "68c271d74d7033da4a1bd76a", "68c271d74d7033da4a1bd77c", "68c271d74d7033da4a1bd773", "68c271d74d7033da4a1bd780", "68c271d74d7033da4a1bd784",
+  "68c271d74d7033da4a1bd789", "68c271d74d7033da4a1bd78e", "68c271d74d7033da4a1bd792", "68c271d74d7033da4a1bd796", "68c271d74d7033da4a1bd79c", "68c271d74d7033da4a1bd7ac",
+  "68c271d74d7033da4a1bd7a0", "68c271d74d7033da4a1bd7a4", "68c271d74d7033da4a1bd7a8", "68c271d74d7033da4a1bd76f", "68c271d74d7033da4a1bd7b1", "68c271d74d7033da4a1bd7b5",
+  "68c271d74d7033da4a1bd7bd", "68c271d74d7033da4a1bd7c1", "68c271d74d7033da4a1bd7cd", "68c271d74d7033da4a1bd7c7", "68c271d74d7033da4a1bd7d5", "67109d9701fff3646ee668f0",
+  "68c271d74d7033da4a1bd7dd", "68c271d74d7033da4a1bd7e1", "68c271d74d7033da4a1bd7d9", "68c271d74d7033da4a1bd7e5", "68c271d8eef291c81f425cae", "68c271d8eef291c81f425cb2",
+  "68c271d8eef291c81f425cb6", "68c271d8eef291c81f425cba", "6941008c2abded9a09cff7b1", "6941008c2abded9a09cff790", "6941008c2abded9a09cff794", "68c271d8eef291c81f425cd8",
+  "68c271d8eef291c81f425cde", "67344b78053d25f09b01bcd7", "68e78b3e40a333d3c5528db0", "67109cbb01fff3646ee5e643", "69f487922a77a871a01a114b", "69f487922a77a871a01a115a",
+  "68c271d8eef291c81f425cf0", "68c271d8eef291c81f425cf6", "68c271d74d7033da4a1bd7eb", "68c271d7eef291c81f425ca5", "68c271d8eef291c81f425caa", "68c271d8eef291c81f425cbe",
+  "68c271d8eef291c81f425cc2", "68c271d8eef291c81f425cc8", "68c271d8eef291c81f425ccc", "68c271d8eef291c81f425cd0", "68c271d8eef291c81f425cd4", "68c271d8eef291c81f425d06",
+  "68c271d8eef291c81f425ce4", "68c271d8eef291c81f425ce8", "68c271d8eef291c81f425cec", "68c271d8eef291c81f425cfc", "68c271d8eef291c81f425d02", "68c271d8eef291c81f425d45",
+  "68c271d8eef291c81f425d4b", "68c271d8a7c46fca46c2a561", "68da446650173631743cb164", "680c78401d49a37a8fa5cee4", "689afef1b920cbc7de5926ec", "6941008c2abded9a09cff791",
+  "68c2541ea7c46fca46b38825", "68c271d8eef291c81f425d9e", "68c271d8a7c46fca46c2a517", "68c271d8a7c46fca46c2a51c", "68c271d8eef291c81f425d0b", "68c271d8eef291c81f425d13",
+  "68c271d8eef291c81f425d0f", "68c271d8eef291c81f425d18", "6756b8b339a8096b9222e9f3", "68c271d8eef291c81f425d1d", "67c006f38c99f0e4b42f3757", "68c271d8eef291c81f425d21",
+  "68c271d8eef291c81f425d2d", "68c271d8eef291c81f425d3a", "68c271d8eef291c81f425d53", "68c271d8eef291c81f425d4f", "681485b68e9ac96eada8b7e4", "68ce3764efea22b3ccca5d19",
+  "68c271d8a7c46fca46c2a56b", "68c271d8a7c46fca46c2a567", "68c271d8eef291c81f425d57", "68c271d8eef291c81f425d5d", "68c271d8eef291c81f425d61", "68c271d8eef291c81f425d67",
+  "68c271d8eef291c81f425d6b", "68c271d8eef291c81f425d6f", "68c271d8eef291c81f425d76", "68c271d8eef291c81f425d7a", "68c271d8eef291c81f425d7e", "68c271d8eef291c81f425d84",
+  "68c271d8eef291c81f425d8a", "68c271d8eef291c81f425d8e", "68c271d8eef291c81f425d96", "68c271d8eef291c81f425d9a", "68c271d8a7c46fca46c2a520", "68c271d8a7c46fca46c2a524",
+  "68c271d8a7c46fca46c2a528", "68c271d8a7c46fca46c2a52c", "68c271d8a7c46fca46c2a530", "68c271d8a7c46fca46c2a534", "68c271d8a7c46fca46c2a538", "68c271d8a7c46fca46c2a53c",
+  "68c271d8a7c46fca46c2a541", "68c271d8a7c46fca46c2a545", "68c271d8a7c46fca46c2a549", "68c271d8a7c46fca46c2a54d", "68c271d8a7c46fca46c2a551", "68c271d8a7c46fca46c2a555",
+  "68c271d8a7c46fca46c2a559", "68c271d8a7c46fca46c2a55d", "68c271d8a7c46fca46c2a58a", "68c271d8a7c46fca46c2a575", "68c271d8a7c46fca46c2a579", "68c271d8a7c46fca46c2a58e",
+  "68c271d8a7c46fca46c2a596", "68c271d8a7c46fca46c2a592", "68c271d8a7c46fca46c2a56f", "68c271d8a7c46fca46c2a57d", "68c271d8a7c46fca46c2a586", "68c271d8a7c46fca46c2a581",
+  "6941008c2abded9a09cff7c4", "6813690b3f311c05af4c8e6e", "67e3acbb84a0917edde4cac9", "68c271d8a7c46fca46c2a5aa", "68c271d6a7c46fca46c2a39e", "68c271d8a7c46fca46c2a5b4",
+  "68c271d8a7c46fca46c2a59a", "68c271d8a7c46fca46c2a59e", "68c271d8a7c46fca46c2a5a2", "68c271d8a7c46fca46c2a5a6", "68c271d8a7c46fca46c2a5b0", "68c271d8a7c46fca46c2a5bc",
+  "68c271d8a7c46fca46c2a5b8", "677e6d42b48ebf847adec29a", "68c271d8a7c46fca46c2a5c0", "68c271d8a7c46fca46c2a5cd", "68c271d8a7c46fca46c2a5d1", "68c271d8a7c46fca46c2a5ec",
+  "68c271d8a7c46fca46c2a5f2", "6941008c2abded9a09cff7c5", "6707baac26aab9395210caac", "6941008c2abded9a09cff7c0", "6941008c2abded9a09cff7b7", "68c271d9eef291c81f425dfb",
+  "68c271d9eef291c81f425dff", "68c271d9eef291c81f425df7", "68c271d9eef291c81f425eab", "68c271d9eef291c81f425ea7", "68c271d9eef291c81f425eaf", "67820dad54f6d024811f3068",
+  "68c271d9eef291c81f425ebf", "68c271d9eef291c81f425ee7", "68c271d9eef291c81f425eeb", "68c271d8a7c46fca46c2a5d5", "68c271d8a7c46fca46c2a5d9", "68c271d8a7c46fca46c2a5e0",
+  "68c271d8a7c46fca46c2a5e4", "68c271d8a7c46fca46c2a5e8", "68c271d9eef291c81f425dca", "68c271d9eef291c81f425dd3", "68c271d9eef291c81f425dd8", "68c271d9eef291c81f425ddc",
+  "68c271d9eef291c81f425de0", "68c271d9eef291c81f425dea", "68c271d9eef291c81f425def", "68c271d9eef291c81f425edf", "68c271d9eef291c81f425df3", "68c271d9eef291c81f425e03",
+  "68c271d9eef291c81f425e08", "68c271d9eef291c81f425e0c", "68c271d9eef291c81f425e11", "68c271d9eef291c81f425e2e", "68c271d9eef291c81f425e38", "68c271d9eef291c81f425e3c",
+  "68c271d9eef291c81f425e40", "68c271d9eef291c81f425e44", "68c271d9eef291c81f425e48", "68c271d9eef291c81f425e4c", "68c271d9eef291c81f425e50", "68c271d9eef291c81f425e58",
+  "68c271d9eef291c81f425e5c", "68c271d8eef291c81f425d92", "68c271d9eef291c81f425e54", "68c271d9eef291c81f425e61", "68c271d9eef291c81f425e67", "68c271d9eef291c81f425e6d",
+  "68c271d9eef291c81f425e71", "68c271d9eef291c81f425e85", "68c271d9eef291c81f425e93", "68c271d9eef291c81f425e9f", "68c271d9eef291c81f425ee3", "68c271d9eef291c81f425ea3",
+  "68c271d9eef291c81f425eef", "68c271d9eef291c81f425efa", "6941008c2abded9a09cff7b6", "6941008c2abded9a09cff7ab", "6941008c2abded9a09cff7af", "6941008c2abded9a09cff7ba",
+  "688b4651d894e27e78922abb", "6941008c2abded9a09cff7cb", "68c271d9a7c46fca46c2a632", "68c271d9a7c46fca46c2a636", "68c271d9eef291c81f425ef6", "68c271d9eef291c81f425efe",
+  "68c271d9eef291c81f425f02", "68c271d9eef291c81f425f0a", "68c271d9eef291c81f425f10", "68c271d9a7c46fca46c2a613", "68c271d9a7c46fca46c2a618", "68c271d9a7c46fca46c2a61e",
+  "68c271d9a7c46fca46c2a622", "68c271d9a7c46fca46c2a626", "68c271d9a7c46fca46c2a62e", "68c271d9a7c46fca46c2a62a", "68c271d9a7c46fca46c2a63b", "68c271d9a7c46fca46c2a63f",
+  "68c271d9a7c46fca46c2a643", "68c271d9a7c46fca46c2a6ba", "68c271d9a7c46fca46c2a6c4", "68c271d9a7c46fca46c2a661", "68c271d9a7c46fca46c2a665", "68c271d9a7c46fca46c2a672",
+  "68c271d9a7c46fca46c2a68a", "68c271d9a7c46fca46c2a68e", "68c271d9a7c46fca46c2a647", "68c271d9a7c46fca46c2a64b", "68c271d9a7c46fca46c2a64f", "68c271d9a7c46fca46c2a653",
+  "67f0ec2f76c0d4abc8cfb14d", "68c271d9a7c46fca46c2a657", "68c271d9a7c46fca46c2a65d", "68c271d9a7c46fca46c2a669", "68c271d9a7c46fca46c2a66d", "68c271d9a7c46fca46c2a676",
+  "68c271d9a7c46fca46c2a67c", "68c271d9a7c46fca46c2a680", "68c271d9a7c46fca46c2a6d8", "68c271d9a7c46fca46c2a684", "68c271d9a7c46fca46c2a6dc", "68c271d9a7c46fca46c2a6d2",
+  "68c271d9a7c46fca46c2a692", "687766f7032ac1bbd4d992b8", "68c271d9a7c46fca46c2a696", "68c271d9a7c46fca46c2a69f", "68c271d9a7c46fca46c2a69b", "68c271d9a7c46fca46c2a6a4",
+  "68c271d9a7c46fca46c2a6ce", "68c271d9a7c46fca46c2a6a9", "68c271d9a7c46fca46c2a6ae", "68c271d9a7c46fca46c2a6b2", "68c271d9a7c46fca46c2a6b6", "68c271d9a7c46fca46c2a6e0",
+  "68c271d9a7c46fca46c2a6e5", "68c271d9a7c46fca46c2a6e9", "67a862e734a8fec5ad22ebc3", "6798c69ee0b913bfd23cbc2c", "68abf63845297fe6c034ebf3", "67a43ee2eeedbce7ceb49ee6",
+  "68c271d94d7033da4a1bd8f0", "68c271d94d7033da4a1bd8f6", "68c271d94d7033da4a1bd8fa", "68c271d94d7033da4a1bd8fe", "68c271d94d7033da4a1bd904", "68c271da4d7033da4a1bd92e",
+  "68c271da4d7033da4a1bd9c2", "68c271da4d7033da4a1bd9c6", "68c271da4d7033da4a1bd933", "68c271da4d7033da4a1bd98b", "68c271da4d7033da4a1bd9a7", "68c271da4d7033da4a1bd9ba",
+  "68c271da4d7033da4a1bd9be", "68c271d9a7c46fca46c2a6ee", "68c271d9a7c46fca46c2a70d", "68c271d9a7c46fca46c2a721", "68c271d94d7033da4a1bd8e0", "68c271d94d7033da4a1bd8e5",
+  "68c271da4d7033da4a1bd9ca", "68c271d94d7033da4a1bd908", "68c271d94d7033da4a1bd90c", "68c271d94d7033da4a1bd910", "68c271da4d7033da4a1bd926", "68c271da4d7033da4a1bd91d",
+  "68c271da4d7033da4a1bd922", "68c271da4d7033da4a1bd92a", "68c271da4d7033da4a1bd937", "68c271da4d7033da4a1bd93b", "68c271da4d7033da4a1bd93f", "68c271da4d7033da4a1bd943",
+  "68c271da4d7033da4a1bd947", "68c271da4d7033da4a1bd94f", "68c271da4d7033da4a1bd95e", "68c271da4d7033da4a1bd955", "68c271da4d7033da4a1bd970", "68c271da4d7033da4a1bd959",
+  "68c271da4d7033da4a1bd9d5", "68c271da4d7033da4a1bda17", "6941008c2abded9a09cff7cf", "6941008c2abded9a09cff7d0", "6941008c2abded9a09cff7aa", "6941008c2abded9a09cff7ae",
+  "6941008c2abded9a09cff7b0", "6941008c2abded9a09cff79d", "6941008c2abded9a09cff7a5", "6941008c2abded9a09cff7ad", "6941008c2abded9a09cff79f", "6941008c2abded9a09cff7c7",
+  "6941008c2abded9a09cff79e", "6941008c2abded9a09cff7a6", "6941008c2abded9a09cff7a0", "6941008c2abded9a09cff7ce", "6941008c2abded9a09cff798", "6941008c2abded9a09cff799",
+  "6941008c2abded9a09cff79b", "6941008c2abded9a09cff7a1", "6941008c2abded9a09cff7a2", "6941008c2abded9a09cff7a4", "6941008c2abded9a09cff79c", "682c4c2194be096c8fd19cb1",
+  "67c166288c99f0e4b4322ed8", "6941008c2abded9a09cff7a9", "6995a8716c302cc2bc466e2d", "6941008c2abded9a09cff7a3", "68c271da4d7033da4a1bd9d9", "68c271da4d7033da4a1bd9df",
+  "68c271da4d7033da4a1bd9e2", "68c271da4d7033da4a1bd9f0", "68c271da4d7033da4a1bd9ea", "68c271da4d7033da4a1bd9f4", "68c271da4d7033da4a1bd9f8", "68c55b76fc901135345a1a0f",
+  "67a9c3631128df9b1c2cacfd", "68c271da4d7033da4a1bda04", "68c271da4d7033da4a1bda0a", "68c271da4d7033da4a1bda0e", "68c271da4d7033da4a1bd9fc", "68c271da4d7033da4a1bda00",
+  "68c271da4d7033da4a1bda13", "68ce3764efea22b3ccca5d2d", "68c271d97ce0b5c5c327fa40", "68c271d97ce0b5c5c327fa46", "68c271d97ce0b5c5c327fa59", "696b5e1aa02d84d9c959cd12",
+  "68ce3764efea22b3ccca5d25", "68ce3764efea22b3ccca5d21", "68ce3764efea22b3ccca5d14", "68c271da7ce0b5c5c327fa82", "68ce3764efea22b3ccca5d29", "68c271da7ce0b5c5c327fa86",
+  "68ce3764efea22b3ccca5d31", "68c271da4d7033da4a1bda1d", "68c271da4d7033da4a1bda28", "68c271d97ce0b5c5c327fa3c", "68c271d97ce0b5c5c327fa5e", "68c271d97ce0b5c5c327fa62",
+  "68c271d97ce0b5c5c327fa66", "68c271d97ce0b5c5c327fa6a", "68c271d97ce0b5c5c327fa6e", "68c271d97ce0b5c5c327fa72", "68c271d97ce0b5c5c327fa76", "68c271da7ce0b5c5c327fa7a",
+  "68c271da7ce0b5c5c327fa7e", "68ce3764efea22b3ccca5d35", "68ce3764efea22b3ccca5d3b", "6a0aca085323557b57ee7f8f", "699c2af9494981675e1fd20f", "699c2b4127f956cc9a4fbc83",
+  "67612888a64ba35122e272e1", "68c271da7ce0b5c5c327fa8e", "68c271da7ce0b5c5c327fa95", "68c271da7ce0b5c5c327faa0", "67b0a5e5652b03812fb0320d", "6941008d2abded9a09cff801",
+  "6941008c2abded9a09cff7df", "6941008d2abded9a09cff7fa", "6941008d2abded9a09cff7f4", "6941008d2abded9a09cff7ed", "6941008d2abded9a09cff7f6", "6941008d2abded9a09cff7f7",
+  "6941008d2abded9a09cff800", "6941008d2abded9a09cff7ff", "6941008d2abded9a09cff7fe", "6941008d2abded9a09cff7fd", "6941008d2abded9a09cff7fc", "6941008d2abded9a09cff7fb",
+  "6941008d2abded9a09cff7f9", "6941008d2abded9a09cff7f8", "6941008d2abded9a09cff7ec", "6941008d2abded9a09cff7eb", "6941008c2abded9a09cff7dd", "6941008c2abded9a09cff7dc",
+  "6941008c2abded9a09cff7de", "6941008c2abded9a09cff7da", "6941008c2abded9a09cff7db", "6941008c2abded9a09cff7d9", "6941008c2abded9a09cff7d8", "6941008c2abded9a09cff7d6",
+  "6941008c2abded9a09cff7d7", "6941008c2abded9a09cff7d4", "6941008c2abded9a09cff7d5", "6941008c2abded9a09cff7d2", "6941008d2abded9a09cff7e9", "6941008d2abded9a09cff7e7",
+  "6941008d2abded9a09cff7e8", "6941008d2abded9a09cff7e6", "6941008d2abded9a09cff7f2", "6941008d2abded9a09cff7f3", "6941008d2abded9a09cff7e5", "6941008d2abded9a09cff7f1",
+  "6941008c2abded9a09cff7c3", "6941008d2abded9a09cff7f0", "6941008d2abded9a09cff7ef", "6941008c2abded9a09cff7d3", "6941008c2abded9a09cff7e0", "6941008d2abded9a09cff7e4",
+  "6941008d2abded9a09cff7e3", "6941008d2abded9a09cff7e2", "6941008d2abded9a09cff7f5", "6941008c2abded9a09cff7b4", "6941008d2abded9a09cff7ee", "6941008d2abded9a09cff7e1",
+  "6941008d2abded9a09cff7ea", "6941008c2abded9a09cff7d1", "68c271da7ce0b5c5c327faba", "68c271da7ce0b5c5c327fabe", "6878eecee53aad471fef5dc2", "68c271d6a7c46fca46c2a2f9",
+  "68c271d6a7c46fca46c2a309", "68c271d7a7c46fca46c2a4b5", "67a48747d4ec18019a7b3839", "68c271da7ce0b5c5c327fa8a", "67b0a6e6652b03812fb136fe", "6941008c2abded9a09cff79a",
+];
+
+function tsCost(t) { return Number(t && t.cost) || 0; }
+function selectedArray() { return [...selectedTests.values()]; }
+function selectedTotal() { return selectedArray().reduce((s, t) => s + tsCost(t), 0); }
+
+// Build the search + paginated list UI inside the "Test selected" card
+function buildCatalog() {
+  q('testArea').innerHTML = `
+    <div class="ts-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="testSearch" placeholder="Search tests by name or code…" autocomplete="off" oninput="tsOnSearch()">
+    </div>
+    <div class="ts-meta">
+      <span id="tsShowing">Showing 0 tests</span>
+      <span><b id="tsSelInline">0</b> selected</span>
+    </div>
+    <div class="ts-list" id="testList"></div>
+    <div class="ts-pagination" id="testPagination">
+      <button id="tsPrev" onclick="tsGoPage(-1)">← Prev</button>
+      <span class="ts-page-info" id="tsPageInfo">Page 1 of 1</span>
+      <button id="tsNext" onclick="tsGoPage(1)">Next →</button>
+    </div>
+    <div class="ts-selected-bar" id="tsSelectedBar">
+      <span><b id="tsSelCount">0</b> test(s) selected</span>
+      <span class="ts-sel-total">Total: ₹<b id="tsSelTotal">0</b></span>
+    </div>`;
+  tsFiltered = allTests.slice();
+  tsPage = 1;
+  renderTestList();
+  updateSelectedSummary();
+}
+
+function tsOnSearch() {
+  const term = (q('testSearch').value || '').trim().toLowerCase();
+  tsFiltered = !term ? allTests.slice() : allTests.filter(t =>
+    (t.name || '').toLowerCase().includes(term) ||
+    (t.code || '').toLowerCase().includes(term));
+  tsPage = 1;
+  renderTestList();
+}
+
+function tsGoPage(dir) {
+  const pages = Math.max(1, Math.ceil(tsFiltered.length / TS_PAGE_SIZE));
+  tsPage = Math.min(pages, Math.max(1, tsPage + dir));
+  renderTestList();
+}
+
+function renderTestList() {
+  const list = q('testList');
+  const total = tsFiltered.length;
+  const pages = Math.max(1, Math.ceil(total / TS_PAGE_SIZE));
+  if (tsPage > pages) tsPage = pages;
+  const start = (tsPage - 1) * TS_PAGE_SIZE;
+  const slice = tsFiltered.slice(start, start + TS_PAGE_SIZE);
+
+  if (!slice.length) {
+    list.innerHTML = '<div class="ts-empty">No tests match your search.</div>';
+  } else {
+    list.innerHTML = slice.map(t => {
+      const sel  = selectedTests.has(t._id) ? ' sel' : '';
+      const code = t.code || t._id.slice(-8).toUpperCase();
+      return `
+        <div class="ts-row${sel}" onclick="toggleTest('${t._id}')">
+          <div class="ts-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="ts-row-main">
+            <div class="ts-row-name">${t.name || 'Lab Test'}</div>
+            <div class="ts-row-code">${code}</div>
+          </div>
+          <div class="ts-row-cost">₹${tsCost(t)}</div>
+        </div>`;
+    }).join('');
+  }
+
+  q('tsShowing').textContent = 'Showing ' + total + ' test' + (total === 1 ? '' : 's');
+  q('tsPageInfo').textContent = 'Page ' + tsPage + ' of ' + pages;
+  q('tsPrev').disabled = tsPage <= 1;
+  q('tsNext').disabled = tsPage >= pages;
+  q('testPagination').style.display = total > TS_PAGE_SIZE ? 'flex' : 'none';
+}
+
+function toggleTest(id) {
+  const t = allTests.find(x => x._id === id);
+  if (!t) return;
+  if (selectedTests.has(id)) selectedTests.delete(id);
+  else selectedTests.set(id, t);
+  renderTestList();
+  updateSelectedSummary();
+}
+
+function updateSelectedSummary() {
+  const n = selectedTests.size;
+  q('tsSelCount').textContent  = n;
+  q('tsSelInline').textContent = n;
+  q('tsSelTotal').textContent  = selectedTotal();
+  q('tsSelectedBar').classList.toggle('has', n > 0);
+  q('btn1Next').disabled = n === 0;
+}
+
+function showTestError() {
+  q('testArea').innerHTML = '<div class="test-loading" style="color:#C0392B">⚠ Could not load tests — check server connection.</div>';
+  q('btn1Next').disabled = true;
+}
+
+// ── Navigation ─────────────────────────────────────────────────────────────────
+function goPage1() { showPage(1); updateSteps(1); }
+function goPage2() {
+  const fn = val('fname'), ct = val('contact'), ag = val('age');
+  if (!fn)   { q('fname').focus(); q('fname').classList.add('err'); return; }
+  if (!ct || ct.length !== 10 || !/^\d+$/.test(ct)) { q('contact').focus(); q('contact').classList.add('err'); showGlobalError('Enter a valid 10-digit mobile number.'); return; }
+  if (!ag || isNaN(ag) || Number(ag) <= 0) { q('age').focus(); q('age').classList.add('err'); showGlobalError('Enter a valid age.'); return; }
+  ['fname','contact','age'].forEach(id => q(id).classList.remove('err'));
+  q('globalError').classList.add('hidden');
+  showPage(2); updateSteps(2);
+}
+function goPage3() {
+  const d = val('schedDate'), t = val('schedTime');
+  if (!d) { q('schedDate').focus(); showGlobalError('Please select a date.'); return; }
+  if (!t) { q('schedTime').focus(); showGlobalError('Please select a time.'); return; }
+  buildReview();
+  showPage(3); updateSteps(3);
+}
+
+function selBookingType(el, v) {
+  ['rtHome','rtLab'].forEach(id => q(id).classList.remove('sel'));
+  el.classList.add('sel');
+  q('bookingType').value = v;
+  bookingType = v;
+}
+function selPay(el, v) {
+  ['pm0','pm1','pm2'].forEach(id => q(id).classList.remove('sel'));
+  el.classList.add('sel');
+  q('payMode').value = v;
+  payMode = v;
+}
+
+function buildReview() {
+  const fname = val('fname'), lname = val('lname');
+  const contact = val('contact'), email = val('email');
+  const age = val('age'), ageType = q('ageType').value;
+  const gender = q('gender').value;
+  const address = val('address'), pincode = val('pincode');
+
+  const patRows = [
+    ['Name', (fname + ' ' + lname).trim()],
+    ['Mobile', '+91 ' + contact],
+    ['Email', email || '—'],
+    ['Age / Gender', age + ' ' + ageType + (Number(age)>1?'s':'') + ' · ' + gender.charAt(0).toUpperCase()+gender.slice(1)],
+    ['Address', address ? address + (pincode ? ', ' + pincode : '') : '—'],
+  ];
+  q('reviewPatient').innerHTML = patRows.map(([l,v]) => `
+    <div class="review-row">
+      <div class="review-label">${l}</div>
+      <div class="review-val">${v}</div>
+    </div>`).join('');
+
+  const sd = val('schedDate'), st = val('schedTime');
+  const dateDisplay = sd ? new Date(sd + 'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'long',year:'numeric'}) : '—';
+  const selTests = selectedArray();
+  const testsDisplay = selTests.length ? selTests.map(t => t.name).join(', ') : 'No tests selected';
+  const bkRows = [
+    ['Tests (' + selTests.length + ')', testsDisplay],
+    ['Collection type', bookingType],
+    ['Scheduled for', dateDisplay + ' at ' + st],
+    ['Payment mode', payMode],
+    ['Instructions', val('specialInstr') || '—'],
+  ];
+  q('reviewBooking').innerHTML = bkRows.map(([l,v]) => `
+    <div class="review-row">
+      <div class="review-label">${l}</div>
+      <div class="review-val">${v}</div>
+    </div>`).join('');
+  q('reviewTotal').textContent = '₹' + selectedTotal();
+}
+
+async function submitBooking() {
+  const btn = q('confirmBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="btn-spinner"></span>Creating booking…';
+
+  const sd = val('schedDate'), st = val('schedTime');
+  const scheduledAt = new Date(sd + 'T' + st + ':00').toISOString();
+  const integratorID = 'PPL-' + Date.now() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+
+  const payload = {
+    branchID,
+    integratorID,
+    first_name:      val('fname'),
+    last_name:       val('lname'),
+    contact:         val('contact'),
+    country_code:    '91',
+    email:           val('email') || undefined,
+    age:             parseFloat(val('age')),
+    age_type:        q('ageType').value,
+    gender:          q('gender').value,
+    address:         val('address') || undefined,
+    pincode:         val('pincode') || undefined,
+    bookingType:     bookingType,
+    scheduledAt,
+    paymentMode:     payMode,
+    specialInstructions: val('specialInstr') || undefined,
+    tests:           selectedArray().map(t => ({ test: t._id, cost: tsCost(t) })),
+    totalAmount:     selectedTotal(),
+  };
+
+  try {
+    const res = await apiFetch('/book', {method:'POST', body: JSON.stringify(payload)});
+    lastBookingId = res.leadId || integratorID;
+    q('bookingIdDisplay').textContent = lastBookingId;
+
+    const sd2 = val('schedDate');
+    q('successChips').innerHTML = [
+      ['👤', val('fname') + ' ' + val('lname')],
+      ['🧪', selectedTests.size === 1 ? selectedArray()[0].name : selectedTests.size + ' tests'],
+      ['📅', new Date(sd2+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})],
+      ['🏠', bookingType],
+      ['💳', payMode],
+    ].map(([ic, lb]) => `<span class="chip">${ic} ${lb}</span>`).join('');
+
+    q('stepsBar').classList.add('hidden');
+    showPage('success');
+  } catch(err) {
+    showGlobalError('Booking failed: ' + err.message);
+    btn.disabled = false;
+    btn.textContent = 'Confirm booking';
+  }
+}
+
+function copyId() {
+  navigator.clipboard.writeText(lastBookingId).then(() => {
+    q('bookingIdDisplay').textContent = 'Copied!';
+    setTimeout(() => q('bookingIdDisplay').textContent = lastBookingId, 1500);
+  });
+}
+
+function resetAll() {
+  q('stepsBar').classList.remove('hidden');
+  ['fname','lname','contact','email','age','address','pincode','specialInstr'].forEach(id => { const el = q(id); if(el) el.value=''; });
+  q('ageType').value = 'year';
+  q('gender').value = 'male';
+  selBookingType(q('rtHome'), 'Home Collection');
+  selPay(q('pm0'), 'Cash');
+  selectedTests.clear();
+  if (allTests.length) buildCatalog();
+  setMinDate();
+  goPage1();
+}
+
+function setMinDate() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const iso = tomorrow.toISOString().split('T')[0];
+  q('schedDate').min = iso;
+  q('schedDate').value = iso;
+}
+
+// Boot
+setMinDate();
+init();
+</script>
+</body>
+</html>
